@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🔐 Password Vault</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            color: #e0e0e0;
+            min-height: 100vh;
+
+            /* 👇 Background image */
+            background-image: url("{% static 'vault/password_keeper.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Dark overlay so text stays readable */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;           /* sits above the overlay */
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header { text-align: center; padding: 2rem 0; border-bottom: 1px solid #2a2a3e; margin-bottom: 2rem; }
+        header h1 { font-size: 2rem; color: #7c83fd; }
+        .btn { padding: .6rem 1.2rem; border: none; border-radius: 6px; cursor: pointer; font-size: .9rem; text-decoration: none; display: inline-block; }
+        .btn-primary { background: #7c83fd; color: white; }
+        .btn-danger  { background: #e05c5c; color: white; font-size: .8rem; padding: .4rem .8rem; }
+        .btn:hover { opacity: .85; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header><h1>🔐 Password Vault</h1></header>
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

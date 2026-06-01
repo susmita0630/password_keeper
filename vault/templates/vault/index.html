@@ -1,0 +1,38 @@
+{% extends 'vault/base.html' %}
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+    <h2 style="color:#aaa;">Saved Passwords ({{ passwords.count }})</h2>
+    <a href="{% url 'add_password' %}" class="btn btn-primary">+ Add New</a>
+</div>
+
+{% if passwords %}
+<table style="width:100%; border-collapse:collapse;">
+    <thead>
+        <tr style="border-bottom:2px solid #2a2a3e; color:#7c83fd; text-align:left;">
+            <th style="padding:.8rem;">Site</th>
+            <th style="padding:.8rem;">Username</th>
+            <th style="padding:.8rem;">Password</th>
+            <th style="padding:.8rem;">Notes</th>
+            <th style="padding:.8rem;"></th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for entry in passwords %}
+        <tr style="border-bottom:1px solid #1e1e30;">
+            <td style="padding:.8rem; font-weight:bold;">{{ entry.site_name }}</td>
+            <td style="padding:.8rem;">{{ entry.username }}</td>
+            <td style="padding:.8rem; font-family:monospace; letter-spacing:2px;">••••••••</td>
+            <td style="padding:.8rem; color:#888;">{{ entry.notes|truncatechars:30 }}</td>
+            <td style="padding:.8rem;">
+                <a href="{% url 'delete_password' entry.pk %}"
+                   class="btn btn-danger"
+                   onclick="return confirm('Delete this entry?')">Delete</a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+    <p style="text-align:center; color:#555; margin-top:4rem;">No passwords saved yet. Add one! 👆</p>
+{% endif %}
+{% endblock %}

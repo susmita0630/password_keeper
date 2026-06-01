@@ -1,0 +1,19 @@
+{% extends 'vault/base.html' %}
+{% block content %}
+<div style="max-width:500px; margin:0 auto;">
+    <h2 style="margin-bottom:1.5rem; color:#aaa;">Add New Password</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div style="margin-bottom:1.2rem;">
+            <label style="display:block; margin-bottom:.4rem; color:#7c83fd;">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<p style="color:#e05c5c; font-size:.8rem;">{{ field.errors }}</p>{% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Save Password</button>
+        <a href="{% url 'index' %}" class="btn" style="background:#2a2a3e; margin-left:.5rem;">Cancel</a>
+    </form>
+</div>
+<style>input, textarea { width:100%; padding:.6rem; background:#1e1e30; border:1px solid #2a2a3e; border-radius:6px; color:#e0e0e0; font-size:.95rem; }</style>
+{% endblock %}
